@@ -113,7 +113,7 @@ function mountEditor() {
   paintMini();
 
   root.querySelector('#btn-preview').addEventListener('click', async () => {
-    await unlockAudio();
+    unlockAudio();
     const token = (await buildShareUrl(state)).split('#')[1];
     location.hash = token.startsWith('g/') ? token : `g/${token}`;
     // hashchange will remount; force if same
@@ -126,7 +126,7 @@ function mountEditor() {
     btn.disabled = true;
     btn.textContent = '生成中…';
     try {
-      await unlockAudio();
+      unlockAudio(); // non-blocking; audio may stay muted until gesture
       const url = await buildShareUrl(state);
       shareBox.classList.add('show');
       shareBox.innerHTML = `

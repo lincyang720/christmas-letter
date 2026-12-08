@@ -11,8 +11,13 @@ function getCtx() {
 export async function unlockAudio() {
   try {
     const c = getCtx();
-    if (c.state === 'suspended') await c.resume();
-    unlocked = true;
+    if (c.state === 'suspended') {
+      await Promise.race([
+        c.resume(),
+        new Promise((resolve) => setTimeout(resolve, 300)),
+      ]);
+    }
+    unlocked = c.state === 'running';
   } catch {
     unlocked = false;
   }
@@ -22,6 +27,7 @@ export function playChime(kind = 'seal') {
   if (!unlocked) return;
   try {
     const c = getCtx();
+    if (c.state !== 'running') return;
     const now = c.currentTime;
     const notes =
       kind === 'seal'
