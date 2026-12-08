@@ -1,0 +1,16 @@
+{
+  "name": "christmas-letter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "description": "定制圣诞来信：拆火漆、读贺卡、粒子树，可分享链接",
+  "license": "MIT"
+}
