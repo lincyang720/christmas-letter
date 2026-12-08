@@ -5,6 +5,8 @@
 
 > 独立产品，与 [adventwall.com](https://adventwall.com) 的免费 Advent 日历分开部署，不改动其「$0 / 无付费计划」承诺。
 
+**线上预览：** https://christmas-letter-73n.pages.dev/
+
 ## 本地运行
 
 需要 Node.js 18+。
