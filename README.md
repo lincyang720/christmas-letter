@@ -53,14 +53,14 @@ npm run preview
 
 ## 部署
 
-推荐 Vercel（本仓库可连接 GitHub 后自动部署）：
+当前线上部署在 **Cloudflare Pages**：https://christmas-letter-73n.pages.dev/
 
 ```bash
-# 已安装 Vercel CLI 时
-npx vercel --prod
+npm run build
+npx wrangler pages deploy dist --project-name=christmas-letter
 ```
 
-或 Cloudflare Pages：构建命令 `npm run build`，输出目录 `dist`。
+也可挂到 Vercel（团队若未触发 fair-use 限制）：连接 GitHub 仓库 `lincyang720/christmas-letter`，框架 Vite，输出 `dist`。
 
 ## 下一步（产品）
 
